@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polimorfismo</title>
+
+<link rel="stylesheet" href="css/polimorfismo.css">
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html">Inicio</a>
+    <a href="herencia.html">Herencia</a>
+    <a href="polimorfismo.html" class="active">Polimorfismo</a>
+    <a href="encapsulamiento.html">Encapsulamiento</a>
+    <a href="abstraccion.html">Abstracción</a>
+</nav>
+
+
+<div class="card">
+
+    <h2>Polimorfismo</h2>
+
+    <p>
+        El polimorfismo es la capacidad que tiene una misma acción o método 
+        de funcionar de distintas maneras según el objeto que lo utilice.  
+        Una misma instrucción puede generar resultados diferentes.
+    </p>
+
+    <img src="https://edea.juntadeandalucia.es/bancorecursos/file/95e089da-b938-4d08-a03c-5e773972e8e7/1/es-an_2016120212_9103251.zip/Polimorfismo.jpg"
+         alt="Ilustración polimorfismo">
+
+    <h3>1. Polimorfismo de Sobrecarga (Overloading)</h3>
+    <p>Ocurre cuando existen varios métodos con el mismo nombre pero diferentes parámetros.</p>
+
+    <div class="code-box">
+        <div>
+            <div class="label">Java</div>
+            <pre>
+class Calculadora {
+    int sumar(int a, int b) {
+        return a + b;
+    }
+
+    double sumar(double a, double b) {
+        return a + b;
+    }
+
+    int sumar(int a, int b, int c) {
+        return a + b + c;
+    }
+}
+            </pre>
+        </div>
+
+        <div>
+            <div class="label">Python</div>
+            <pre>
+class Calculadora:
+    def sumar(self, *nums):
+        return sum(nums)
+
+calc = Calculadora()
+print(calc.sumar(2, 3))
+print(calc.sumar(2.5, 4.1))
+print(calc.sumar(1, 2, 3))
+            </pre>
+        </div>
+    </div>
+
+
+    <h3>2. Polimorfismo de Sobreescritura (Overriding)</h3>
+    <p>Cuando una clase hija modifica un método heredado de la clase padre.</p>
+
+    <div class="code-box">
+        <div>
+            <div class="label">Java</div>
+            <pre>
+class Animal {
+    void sonido() {
+        System.out.println("El animal hace un sonido");
+    }
+}
+
+class Perro extends Animal {
+    @Override
+    void sonido() {
+        System.out.println("El perro ladra");
+    }
+}
+            </pre>
+        </div>
+
+        <div>
+            <div class="label">Python</div>
+            <pre>
+class Animal:
+    def sonido(self):
+        print("El animal hace un sonido")
+
+class Perro(Animal):
+    def sonido(self):
+        print("El perro ladra")
+
+mi_perro = Perro()
+mi_perro.sonido()
+            </pre>
+        </div>
+    </div>
+
+
+    <h3>3. Polimorfismo Paramétrico</h3>
+    <p>Permite que una clase use diferentes tipos de datos mediante genéricos o flexibilidad de tipos.</p>
+
+    <div class="code-box">
+        <div>
+            <div class="label">Java</div>
+            <pre>
+class Caja&lt;T&gt; {
+    T contenido;
+
+    void guardar(T valor) {
+        contenido = valor;
+    }
+
+    T obtener() {
+        return contenido;
+    }
+}
+            </pre>
+        </div>
+
+        <div>
+            <div class="label">Python</div>
+            <pre>
+class Caja:
+    def __init__(self):
+        self.contenido = None
+
+    def guardar(self, valor):
+        self.contenido = valor
+
+    def obtener(self):
+        return self.contenido
+            </pre>
+        </div>
+    </div>
+
+
+    <h3>4. Polimorfismo por Conversión</h3>
+    <p>Cuando un objeto se trata como un tipo padre o hijo para cambiar su comportamiento.</p>
+
+    <div class="code-box">
+        <div>
+            <div class="label">Java</div>
+            <pre>
+Animal miAnimal = new Perro();  
+miAnimal.sonido();  
+            </pre>
+        </div>
+
+        <div>
+            <div class="label">Python</div>
+            <pre>
+mi_animal = Perro()  
+mi_animal.sonido()
+            </pre>
+        </div>
+    </div>
+
+
+    <h3>Explicación en video</h3>
+    <p><a href="https://www.youtube.com/watch?v=hcL0-LFYpIc" target="_blank">Ver video</a></p>
+
+    <iframe src="https://www.youtube.com/embed/hcL0-LFYpIc" allowfullscreen></iframe>
+
+</div>
+
+</body>
+</html>

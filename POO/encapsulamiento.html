@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Encapsulamiento</title>
+
+<link rel="stylesheet" href="css/encapsulamiento.css">
+
+</head>
+
+<body>
+<nav>
+    <a href="index.html">Inicio</a>
+    <a href="herencia.html">Herencia</a>
+    <a href="polimorfismo.html">Polimorfismo</a>
+    <a href="encapsulamiento.html" class="active">Encapsulamiento</a>
+    <a href="abstraccion.html">Abstracción</a>
+</nav>
+
+
+<div class="card">
+
+    <h2>Encapsulamiento</h2>
+
+    <p>
+        El encapsulamiento es un principio de la Programación Orientada a Objetos que consiste en proteger los datos 
+        internos de un objeto para que no puedan ser modificados directamente desde el exterior.
+        <br><br>
+        En lugar de permitir acceso directo a los atributos, se utilizan métodos llamados 
+        <strong>getters</strong> y <strong>setters</strong> para controlar cómo se accede y modifica la información.
+    </p>
+
+    <img src="https://blogdetito.com/wp-content/uploads/2023/06/image-5.png" alt="Encapsulamiento">
+
+    <h3>¿Por qué es importante?</h3>
+    <p>
+        El encapsulamiento ayuda a:
+        <ul style="line-height: 1.7; color:#555;">
+            <li>Proteger los datos</li>
+            <li>Evitar modificaciones no deseadas</li>
+            <li>Mantener la seguridad y consistencia del programa</li>
+            <li>Controlar cómo se accede a los atributos</li>
+        </ul>
+    </p>
+
+    <h3>Ejemplo en Java</h3>
+
+    <div class="code-box">
+        <div>
+            <div class="label">Java</div>
+<pre>
+class Persona {
+    private String nombre; // privado
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+}
+</pre>
+        </div>
+
+        <div>
+            <div class="label">Python</div>
+<pre>
+class Persona:
+    def __init__(self):
+        self.__nombre = None  # atributo privado
+
+    def set_nombre(self, nombre):
+        self.__nombre = nombre
+
+    def get_nombre(self):
+        return self.__nombre
+</pre>
+        </div>
+    </div>
+
+    <h3> Explicación de encapsulamiento</h3>
+    <p>
+       <a href="https://www.youtube.com/watch?v=0G84qeKXd00" target="_blank">Ver video</a>
+    </p>
+
+    <iframe 
+        src="https://www.youtube.com/embed/0G84qeKXd00"
+        title="Video sobre encapsulamiento"
+        allowfullscreen>
+    </iframe>
+
+</div>
+
+</body>
+</html>

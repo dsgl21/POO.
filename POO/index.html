@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POO – Programación Orientada a Objetos</title>
+    <link rel="stylesheet" href="css/estilos.css">
+
+    <link rel="shortcut icon" href="C:\Users\TARDE\Downloads\POO\imagen\logo-poo-03.png" type="image/x-icon">
+    
+</head>
+
+<body>
+
+    <header>
+        <h1 style="font-family:'Playfair Display', serif;">Programación Orientada a Objetos</h1>
+    </header>
+<nav>
+    <a href="index.html" class="active">Inicio</a>
+    <a href="herencia.html">Herencia</a>
+    <a href="polimorfismo.html">Polimorfismo</a>
+    <a href="encapsulamiento.html">Encapsulamiento</a>
+    <a href="abstraccion.html">Abstracción</a>
+</nav>
+
+
+    <main class="container">
+
+        <section class="page" style="text-align: center;">
+            <h1 style="font-size: 3rem; font-weight: 900; color:#357ab8; font-family:'Playfair Display', serif;">
+                POO: Programación Orientada a Objetos
+            </h1>
+
+            <p style="max-width: 800px; margin: 15px auto; font-size: 1.2rem;">
+                La Programación Orientada a Objetos es una manera de crear programas organizándolos en objetos.
+                Cada objeto tiene propiedades (información) y acciones (lo que puede hacer).
+                <br><br>
+                Este enfoque ayuda a que los programas sean más ordenados, fáciles de entender y más simples de actualizar o mejorar.
+            </p>
+
+            <img 
+                src="https://www.adaweb.es/wp-content/uploads/2022/04/programacion_orientada_objetos.jpg" 
+                alt="Ilustración POO"
+                style="width: 70%; max-width: 600px; margin-top: 20px; border-radius: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.2);"
+            >
+        </section>
+
+        <section class="container">
+            <h2 class="section-title" style="font-family:'Playfair Display', serif;">Conceptos Clave</h2>
+
+            <div class="card-grid">
+                <div class="card">
+                    <h3 style="font-family:'Playfair Display', serif;">Clase</h3>
+                    <p>Plantilla que define atributos y métodos.</p>
+                </div>
+                <div class="card">
+                    <h3 style="font-family:'Playfair Display', serif;">Objeto</h3>
+                    <p>Instancia creada a partir de una clase.</p>
+                </div>
+                <div class="card">
+                    <h3 style="font-family:'Playfair Display', serif;">Atributo</h3>
+                    <p>Datos o características del objeto.</p>
+                </div>
+                <div class="card">
+                    <h3 style="font-family:'Playfair Display', serif;">Método</h3>
+                    <p>Acciones que un objeto puede realizar.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="page">
+            <h2 style="font-family:'Playfair Display', serif;">Clase</h2>
+            <p>
+                Una <strong>clase</strong> es una plantilla que define qué atributos y métodos tendrán todos los objetos 
+                creados a partir de ella.  
+            </p>
+        </section>
+
+        <section class="page">
+            <h2 style="font-family:'Playfair Display', serif;">Ejemplo de Código (JavaScript)</h2>
+            <p>Puedes ejecutar este ejemplo directamente desde tu navegador.</p>
+
+<pre><code id="js-code">
+// Clase Padre
+class Animal {
+    constructor(nombre, edad) {
+        this.nombre = nombre;
+        this.edad = edad;
+    }
+    describir() {
+        return `${this.nombre} tiene ${this.edad} años.`;
+    }
+}
+
+// Subclase
+class Perro extends Animal {
+    constructor(nombre, edad, raza) {
+        super(nombre, edad);
+        this.raza = raza;
+    }
+    hacerSonido() {
+        return `${this.nombre} dice: ¡Guau! ¡Guau!`;
+    }
+}
+
+const miMascota = new Perro("Tony", 2, "Labrador");
+
+let output = "";
+output += miMascota.describir() + "\n";
+output += miMascota.hacerSonido();
+
+return output;
+</code></pre>
+
+            <button id="run-code-button"
+                style="background:#4CAF50; padding:10px 25px; border:none; color:white; font-size:1.1rem;
+                border-radius:8px; cursor:pointer; margin:10px 0;">
+                Ejecutar JavaScript
+            </button>
+
+            <div id="console-output" style="
+                margin-top:15px; background:#eef7ff; padding:20px; 
+                min-height:100px; border-radius:10px; border:1px solid #357ab8;">
+                Presiona “Ejecutar JavaScript” para ver el resultado.
+            </div>
+        </section>
+
+        <section class="page">
+            <h2 style="font-family:'Playfair Display', serif;">Ejemplo de Código (Python)</h2>
+
+<pre><code id="py-code">
+class Vehiculo:
+    def __init__(self, marca, modelo):
+        self.marca = marca
+        self.modelo = modelo
+    
+    def descripcion(self):
+        return f"Vehículo: {self.marca} {self.modelo}"
+
+
+class Carro(Vehiculo):
+    def __init__(self, marca, modelo, color):
+        super().__init__(marca, modelo)
+        self.color = color
+
+    def encender(self):
+        return f"El {self.marca} {self.modelo} está encendiendo..."
+
+
+mi_carro = Carro("Toyota", "Corolla", "Rojo")
+
+output = "--- Test de Objeto POO (Python) ---\n"
+output += mi_carro.descripcion() + "\n"
+output += f"Color: {mi_carro.color}\n"
+output += mi_carro.encender()
+
+return output
+</code></pre>
+
+            <button id="run-python-button"
+                style="background:#e07b39; padding:10px 25px; border:none; color:white; font-size:1.1rem;
+                border-radius:8px; cursor:pointer; margin:10px 0;">
+                Ejecutar Python
+            </button>
+
+            <div id="python-output" style="
+                margin-top:15px; background:#fff6e8; padding:20px; 
+                min-height:100px; border-radius:10px; border:1px solid #e07b39;">
+                Presiona “Ejecutar Python” para ver el resultado.
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const runButton = document.getElementById("run-code-button");
+        const codeBlock = document.getElementById("js-code");
+        const outputDiv = document.getElementById("console-output");
+
+        runButton.addEventListener("click", () => {
+            try {
+                const userCode = codeBlock.innerText;
+                const result = new Function(userCode)();
+                outputDiv.textContent = result || "El código se ejecutó sin retorno.";
+            } catch (error) {
+                outputDiv.textContent = "Error: " + error;
+            }
+        });
+
+        const runPythonButton = document.getElementById("run-python-button");
+        const pythonOutput = document.getElementById("python-output");
+
+        runPythonButton.addEventListener("click", () => {
+            const simulated = 
+`Vehículo: Toyota Corolla
+Color: Rojo
+El Toyota Corolla está encendiendo`;
+            pythonOutput.textContent = simulated;
+        });
+    </script>
+
+</body>
+</html>

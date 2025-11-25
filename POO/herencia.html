@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Herencia</title>
+
+<link rel="stylesheet" href="css/herencia.css">
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html">Inicio</a>
+    <a href="herencia.html" class="active">Herencia</a>
+    <a href="polimorfismo.html">Polimorfismo</a>
+    <a href="encapsulamiento.html">Encapsulamiento</a>
+    <a href="abstraccion.html">Abstracción</a>
+</nav>
+
+
+<div class="card">
+
+    <h2>Herencia</h2>
+
+    <p>
+        La herencia es un pilar fundamental de la Programación Orientada a Objetos. 
+        Permite que una clase <strong>hija</strong> reutilice atributos y métodos de una clase 
+        <strong>padre</strong>, evitando duplicación de código y creando jerarquías claras.
+    </p>
+
+    <img src="https://media.licdn.com/dms/image/v2/D4D22AQG26-H-7HcckA/feedshare-shrink_800/feedshare-shrink_800/0/1711632949739?e=2147483647&v=beta&t=kgpTUHuDlZ2KTmC7vVI7STMRn5U91uo0iBrd1FKJ0a8" alt="Herencia">
+
+    <h3>Ejemplo básico</h3>
+
+    <div class="code-box">
+
+        <div>
+            <div class="label">Java</div>
+<pre>
+class Animal {
+    String nombre;
+
+    Animal(String nombre) {
+        this.nombre = nombre;
+    }
+
+    void comer() {
+        System.out.println(nombre + " está comiendo");
+    }
+}
+
+class Perro extends Animal {
+    Perro(String nombre) {
+        super(nombre);
+    }
+
+    void ladrar() {
+        System.out.println(nombre + " está ladrando");
+    }
+}
+</pre>
+        </div>
+
+        <div>
+            <div class="label">Python</div>
+<pre>
+class Animal:
+    def __init__(self, nombre):
+        self.nombre = nombre
+
+    def comer(self):
+        print(self.nombre, "está comiendo")
+
+class Perro(Animal):
+    def ladrar(self):
+        print(self.nombre, "está ladrando")
+
+p = Perro("Toby")
+p.comer()
+p.ladrar()
+</pre>
+        </div>
+
+    </div>
+
+
+    <h3>Herencia simple</h3>
+    <p>Una clase hija hereda solo de una clase padre.</p>
+<pre>
+
+    class Animal:
+        def __init__(self, nombre):
+            self.nombre = nombre
+    
+        def hacer_sonido(self):
+            print("El animal hace un sonido.")
+    
+    class Perro(Animal):
+        def ladrar(self):
+            print("El perro ladra: ¡Guau guau!")
+    
+    p = Perro("Firulais")
+    
+    print("Nombre:", p.nombre)
+    p.hacer_sonido()
+    p.ladrar()
+</pre>
+
+    <h3>Herencia múltiple</h3>
+    <p>Una clase puede heredar de varias clases padre (Python lo permite).</p>
+<pre>
+    class Robot:
+        def encender(self):
+            print(" El robot se ha encendido.")
+    
+    class Estudiante:
+        def estudiar(self):
+            print(" El estudiante está estudiando.")
+    
+    class RobotEstudiante(Robot, Estudiante):
+        def trabajar(self):
+            print(" El robot-estudiante está haciendo tareas y prácticas.")
+    
+    re = RobotEstudiante()
+    re.encender()
+    re.estudiar()
+    re.trabajar()
+</pre>
+
+    <h3>Herencia multinivel</h3>
+    <p>Una clase hereda de otra que ya heredó de una anterior.</p>
+<pre>
+    class SerVivo:
+        def respirar(self):
+            print(" El ser vivo respira.")
+    
+    class Animal(SerVivo):
+        def moverse(self):
+            print(" El animal se está moviendo.")
+    
+    class Perro(Animal):
+        def ladrar(self):
+            print(" El perro ladra: ¡Guau!")
+    
+    # Programa principal
+    p = Perro()
+    p.respirar()
+    p.moverse()
+    p.ladrar()
+</pre>
+
+    <h3>Herencia jerárquica</h3>
+    <p>Varias clases hijas heredan de una clase padre.</p>
+<pre>
+    class Empleado:
+        def trabajar(self):
+            print("El empleado está trabajando.")
+    
+    class Gerente(Empleado):
+        def planificar(self):
+            print(" El gerente está planificando estrategias.")
+    
+            class Operario(Empleado):
+        def operar_maquina(self):
+            print(" El operario está usando una máquina.")
+    
+    class Vendedor(Empleado):
+        def vender(self):
+            print(" El vendedor está realizando una venta.")
+    
+            g = Gerente()
+    o = Operario()
+    v = Vendedor()
+    
+    g.trabajar()
+    g.planificar()
+    
+    o.trabajar()
+    o.operar_maquina()
+    
+    v.trabajar()
+    v.vender()
+</pre>
+
+    <h3>Herencia híbrida</h3>
+    <p>Mezcla varios tipos de herencia.</p>
+<pre>
+    class Persona:
+        def presentarse(self):
+            print(" Hola, soy una persona.")
+    
+    class Estudiante(Persona):
+        def estudiar(self):
+            print(" El estudiante está estudiando.")
+    
+    class Empleado(Persona):
+        def trabajar(self):
+            print(" El empleado está trabajando.")
+    
+    class Practicante(Estudiante, Empleado):
+        def realizar_practica(self):
+            print(" El practicante está realizando su práctica profesional.")
+    
+    p = Practicante()
+    
+    p.presentarse()        
+    p.estudiar()          
+    p.trabajar()        
+    p.realizar_practica() 
+</pre>
+
+    <h3>Explicación en video</h3>
+    <p>
+        <a href="https://www.youtube.com/watch?v=9NynVRpZzv4" target="_blank">Ver video</a>
+    </p>
+
+    <iframe 
+        src="https://www.youtube.com/embed/9NynVRpZzv4"
+        title="Video sobre herencia"
+        allowfullscreen>
+    </iframe>
+
+</div>
+
+</body>
+</html>

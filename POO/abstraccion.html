@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abstracción</title>
+
+<link rel="stylesheet" href="css/abstraccion.css">
+
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html">Inicio</a>
+    <a href="herencia.html">Herencia</a>
+    <a href="polimorfismo.html">Polimorfismo</a>
+    <a href="encapsulamiento.html">Encapsulamiento</a>
+    <a href="abstraccion.html" class="active">Abstracción</a>
+</nav>
+
+
+<div class="card">
+
+    <h2>Abstracción</h2>
+
+    <p>
+        La abstracción consiste en mostrar únicamente la información esencial de un objeto,
+        ocultando los detalles internos que no son necesarios para el usuario.
+        <br><br>
+        Es como usar un celular: puedes llamar, escribir o tomar fotos sin saber cómo funciona internamente.
+    </p>
+
+    <img src="https://www.dongee.com/tutoriales/content/images/2024/10/image-63.png" alt="Abstracción">
+
+    <h3>¿Qué logra la abstracción?</h3>
+    <p>
+        Permite:
+        <ul style="line-height: 1.7; color:#555;">
+            <li>Simplificar la complejidad</li>
+            <li>Ocultar detalles innecesarios</li>
+            <li>Trabajar solo con lo importante</li>
+            <li>Crear clases más ordenadas</li>
+        </ul>
+    </p>
+
+    <h3>Ejemplo en Java</h3>
+
+    <div class="code-box">
+        <div>
+            <div class="label">Java</div>
+<pre>
+abstract class Figura {
+    abstract void dibujar();
+}
+
+class Circulo extends Figura {
+    void dibujar() {
+        System.out.println("Dibujando un círculo");
+    }
+}
+</pre>
+        </div>
+
+        <div>
+            <div class="label">Python</div>
+<pre>
+from abc import ABC, abstractmethod
+
+class Figura(ABC):
+    @abstractmethod
+    def dibujar(self):
+        pass
+
+class Circulo(Figura):
+    def dibujar(self):
+        print("Dibujando un círculo")
+</pre>
+        </div>
+    </div>
+
+    <h3>Explicación de abstracción</h3>
+    <p>
+       <a href="https://www.youtube.com/watch?v=oBO01Cx_YwQ" target="_blank">Ver video</a>
+    </p>
+
+    <iframe 
+        src="https://www.youtube.com/embed/oBO01Cx_YwQ"
+        title="Video sobre abstracción"
+        allowfullscreen>
+    </iframe>
+
+</div>
+
+</body>
+</html>
